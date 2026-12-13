@@ -18,6 +18,6 @@ for P in "${INPUT_DIR}"/*.ttf; do
     for MODE in half full; do
         OUT="${OUTPUT_DIR}/${NAME}-${MODE}.ttf"
         echo "=== ${NAME} (${MODE}) ==="
-        python3 "${BASE_DIR}/eaw_adjust.py" "$P" "$OUT" --ambiguous "$MODE"
+        "${PYTHON:-python3}" "${BASE_DIR}/eaw_adjust.py" "$P" "$OUT" --ambiguous "$MODE"
     done
 done
